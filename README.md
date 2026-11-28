@@ -51,6 +51,10 @@ notification spam.
 
 Paths: `WHAVEN_CACHE_DIR`, `WHAVEN_WALLPAPER_DIR` (XDG defaults otherwise).
 
+On every wallpaper change, a blurred version is written to
+`$WHAVEN_CACHE_DIR/blurred_wallpaper.png` (default `~/.cache/whaven/`) —
+handy for a lockscreen image.
+
 ### Change log
 - 1.0/1.1/1.2 — original by JJS
 - 1.3 — refactor: shellcheck 0 warnings, signal-safe loop, fixed pidfile
