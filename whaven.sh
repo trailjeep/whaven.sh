@@ -543,6 +543,7 @@ case "$mode" in
 dir) dir_wall ;;
 *) fetch_themed ;;
 esac
+gen_blur
 quote_overlay
 set_bg
 while :; do
