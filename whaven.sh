@@ -361,12 +361,17 @@ save_current() { # SIGRTMAX: copy the live wallpaper into the wallpaper dir
 	notify INFO "Wallpaper saved: $name"
 }
 
+gen_blur() { # regenerate the blurred lockscreen image from $WALLPAPER
+	magick "$WALLPAPER" -resize 75% -blur 20x12 "$TMP/blurred_wallpaper.png"
+}
+
 cycle() { # one wallpaper cycle for non-file modes
 	case "$mode" in
 	dir) dir_wall ;;
 	pick) pick_wall ;;
 	*) fetch_themed ;;
 	esac
+	gen_blur
 	quote_overlay
 	set_bg
 }
@@ -500,6 +505,7 @@ if [[ "$mode" == file ]]; then
 		exit 1
 	}
 	file_wall
+	gen_blur
 	quote_overlay
 	set_bg
 	exit 0
@@ -507,6 +513,7 @@ fi
 
 if [[ "$mode" == pick ]]; then
 	pick_wall || exit 1
+	gen_blur
 	quote_overlay
 	set_bg
 	while :; do
@@ -521,6 +528,7 @@ if [[ "$mode" == pick ]]; then
 			want_next=0
 			quiet=1
 			pick_wall && {
+				gen_blur
 				quote_overlay
 				set_bg
 			}
