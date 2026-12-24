@@ -109,7 +109,7 @@ words=(
 	"@joejazz" "planets+stars+nebulae" "@userisro" "@pc7"
 	"monochrome+wildlife" "national+parks" "landmark" "dystopia" "tolkien"
 	"nikola+tesla" "physics+science" "@CartographerStorm" "Kvacm" "escher"
-	"world+heritage" "Aenami"
+	"world+heritage" "Aenami" "ascii"
 )
 
 ########################################
